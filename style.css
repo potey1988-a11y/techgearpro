@@ -1,0 +1,429 @@
+/* style.css - GOD-TIER CYBERPUNK INFERNO 2.0 (Ultimate Edition) */
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700;800&display=swap');
+
+:root {
+    --bg-dark: #030102;
+    --bg-card: rgba(15, 6, 10, 0.90);
+    --bg-nav: rgba(10, 3, 6, 0.95);
+    --neon-red: #ff1e42;
+    --fire-orange: #ff4500;
+    --fire-gold: #ffb700;
+    --neon-crimson: #700012;
+    --text-main: #ffffff;
+    --text-muted: #a1a1aa;
+    --border-glow: rgba(255, 30, 66, 0.6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Prompt', sans-serif;
+}
+
+/* ================= พื้นหลังลาวาเพลิงนรก + เส้นกริดไซเบอร์ ================= */
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    position: relative;
+    background-image: 
+        linear-gradient(rgba(255, 30, 66, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 30, 66, 0.07) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 100%, rgba(255, 60, 10, 0.4) 0%, rgba(150, 0, 20, 0.2) 50%, transparent 80%);
+    background-size: 40px 40px, 40px 40px, 100% 100%;
+    background-attachment: fixed;
+}
+
+/* คลื่นเพลิงด้านล่างจอวูบวาบต่อเนื่อง */
+body::before {
+    content: "";
+    position: fixed;
+    bottom: -12%;
+    left: -10%;
+    width: 120vw;
+    height: 50vh;
+    background: radial-gradient(ellipse at center, rgba(255, 50, 20, 0.45) 0%, rgba(255, 120, 0, 0.2) 40%, transparent 75%);
+    filter: blur(35px);
+    pointer-events: none;
+    z-index: -2;
+    animation: infernoBurn 3.5s ease-in-out infinite alternate;
+}
+
+@keyframes infernoBurn {
+    0% { transform: scaleY(0.92) translateY(8px); opacity: 0.8; }
+    100% { transform: scaleY(1.18) translateY(-12px); opacity: 1; }
+}
+
+/* ================= สะเก็ดไฟเรืองแสงลอยขึ้น (Glowing Embers) ================= */
+#ember-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.ember {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, #ffcc00 40%, #ff3300 80%, transparent 100%);
+    box-shadow: 0 0 12px #ff4500, 0 0 24px #ff1e42, 0 0 35px #ffb700;
+    opacity: 0;
+    animation: fireRise linear infinite;
+}
+
+@keyframes fireRise {
+    0% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    50% {
+        transform: translateY(-55vh) translateX(30px) scale(0.9);
+    }
+    90% { opacity: 0.85; }
+    100% {
+        transform: translateY(-105vh) translateX(-25px) scale(0.2);
+        opacity: 0;
+    }
+}
+
+/* ================= แถบเมนู NAVBAR ออร่าเพลิง ================= */
+header {
+    background: var(--bg-nav);
+    backdrop-filter: blur(20px);
+    border-bottom: 2px solid var(--border-glow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 5%;
+    box-shadow: 0 8px 40px rgba(255, 30, 66, 0.4);
+}
+
+.nav-container {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 2px;
+    animation: logoFireGlow 2s infinite alternate;
+}
+
+.logo span {
+    color: var(--neon-red);
+}
+
+@keyframes logoFireGlow {
+    0% { text-shadow: 0 0 10px #ff1e42, 0 0 20px #ff4500, 0 0 35px #ffb700; }
+    100% { text-shadow: 0 0 15px #fff, 0 0 30px #ff1e42, 0 0 50px #ff4500, 0 0 70px #ffb700; }
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--text-main);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #fff;
+    border-color: var(--fire-gold);
+    background: linear-gradient(135deg, rgba(255, 30, 66, 0.35), rgba(255, 69, 0, 0.2));
+    box-shadow: 0 0 20px rgba(255, 69, 0, 0.7), inset 0 0 10px rgba(255, 183, 0, 0.5);
+}
+
+/* Dropdown Menu 36 หน้า */
+.dropdown { position: relative; }
+.dropdown-menu {
+    position: absolute;
+    top: 110%;
+    left: 0;
+    min-width: 240px;
+    max-height: 420px;
+    overflow-y: auto;
+    background: rgba(12, 4, 8, 0.98);
+    backdrop-filter: blur(16px);
+    border: 2px solid var(--neon-red);
+    border-radius: 10px;
+    padding: 0.5rem 0;
+    list-style: none;
+    box-shadow: 0 20px 50px rgba(255, 30, 66, 0.65);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: all 0.25s ease;
+    z-index: 2000;
+}
+.dropdown:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown-menu li a {
+    display: block;
+    padding: 0.6rem 1.1rem;
+    font-size: 0.85rem;
+    border: none;
+    border-radius: 0;
+    color: var(--text-main);
+}
+.dropdown-menu li a:hover {
+    background: linear-gradient(90deg, rgba(255, 30, 66, 0.4), rgba(255, 69, 0, 0.15));
+    color: #fff;
+    padding-left: 1.4rem;
+    border-left: 4px solid var(--fire-gold);
+}
+
+/* ปุ่มตะกร้าสินค้าออร่าไฟ */
+.cart-toggle-btn {
+    background: linear-gradient(135deg, var(--neon-red), var(--fire-orange), var(--fire-gold));
+    background-size: 200% auto;
+    color: #fff !important;
+    border: 1px solid var(--fire-gold) !important;
+    padding: 0.5rem 1.1rem !important;
+    border-radius: 8px !important;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 0 0 25px rgba(255, 69, 0, 0.8);
+    transition: all 0.3s ease;
+}
+.cart-toggle-btn:hover {
+    background-position: right center;
+    transform: scale(1.08);
+    box-shadow: 0 0 40px rgba(255, 183, 0, 1), 0 0 20px rgba(255, 30, 66, 0.9);
+}
+.cart-badge {
+    background: #fff;
+    color: var(--neon-red);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    box-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+/* ================= กล่องหัวข้อหน้าเว็บ (HERO BANNER) ================= */
+.container { max-width: 1200px; width: 90%; margin: 2.5rem auto; flex: 1; }
+
+.page-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding: 2.8rem 2rem;
+    background: linear-gradient(135deg, rgba(28, 8, 15, 0.95), rgba(50, 10, 20, 0.90));
+    border: 2px solid var(--border-glow);
+    border-radius: 18px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), 0 0 45px rgba(255, 30, 66, 0.4), inset 0 0 30px rgba(255, 69, 0, 0.15);
+}
+
+.page-header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--neon-red), var(--fire-gold), var(--fire-orange), var(--neon-red), transparent);
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, #fff, var(--fire-gold), var(--neon-red), var(--fire-orange));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.8rem;
+    filter: drop-shadow(0 0 20px rgba(255, 69, 0, 0.7));
+}
+
+.page-header p { color: var(--text-muted); max-width: 800px; margin: 0 auto; font-size: 1.05rem; }
+
+/* ================= การ์ดสินค้า BLAZING LASER AURA ================= */
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+
+.card {
+    background: var(--bg-card);
+    backdrop-filter: blur(14px);
+    border: 2px solid rgba(255, 30, 66, 0.4);
+    clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 22px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+    padding: 1.8rem;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 30, 66, 0.22);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                border-color 0.4s ease, 
+                box-shadow 0.4s ease;
+}
+
+/* มุมขวาบนไฟเบิร์น */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0; right: 0;
+    width: 42px; height: 42px;
+    background: linear-gradient(225deg, var(--fire-gold) 35%, var(--fire-orange) 65%, transparent 70%);
+    opacity: 0.85;
+    transition: opacity 0.3s ease;
+}
+
+/* ลำแสงพลังงานวิ่งผ่านการ์ด */
+.card::after {
+    content: "";
+    position: absolute;
+    top: 0; left: -140%;
+    width: 80%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 183, 0, 0.3), rgba(255, 30, 66, 0.4), rgba(255, 255, 255, 0.2), transparent);
+    transform: skewX(-25deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.card:hover::after { left: 170%; }
+.card:hover::before { opacity: 1; box-shadow: 0 0 15px var(--fire-gold); }
+
+.card:hover {
+    transform: translateY(-14px) scale(1.035);
+    border-color: var(--fire-gold);
+    /* ออร่าไฟระเบิดรอบการ์ดขั้นสุด */
+    box-shadow: 
+        0 25px 55px rgba(255, 30, 66, 0.7),
+        0 0 40px rgba(255, 69, 0, 0.6),
+        0 0 70px rgba(255, 183, 0, 0.3),
+        inset 0 0 30px rgba(255, 30, 66, 0.3);
+}
+
+.img-placeholder {
+    width: 100%; height: 210px;
+    background: radial-gradient(circle, #2a0c16 0%, #050204 100%);
+    border: 2px dashed rgba(255, 69, 0, 0.7);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: #ff99a8; font-size: 0.92rem;
+    margin-bottom: 1.4rem; overflow: hidden;
+    position: relative;
+    transition: all 0.4s ease;
+}
+
+.img-placeholder img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+
+.card:hover .img-placeholder {
+    border-color: var(--fire-gold);
+    box-shadow: 0 0 30px rgba(255, 183, 0, 0.6);
+}
+.card:hover .img-placeholder img { transform: scale(1.15); }
+
+.card h3 { font-size: 1.3rem; color: #fff; margin-bottom: 0.7rem; transition: all 0.3s ease; }
+.card:hover h3 {
+    color: var(--fire-gold);
+    text-shadow: 0 0 15px rgba(255, 183, 0, 0.9), 0 0 30px rgba(255, 69, 0, 0.8);
+}
+
+.card p { color: var(--text-muted); font-size: 0.96rem; margin-bottom: 1.4rem; }
+
+.price {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #ff3b5c;
+    text-shadow: 0 0 15px rgba(255, 30, 66, 0.8);
+    margin-bottom: 1.2rem;
+}
+
+/* ================= ปุ่มกดพลังงานเพลิงซูเปอร์โนวา (SUPERNOVA BUTTON) ================= */
+.btn {
+    display: inline-block; width: 100%; text-align: center;
+    padding: 0.9rem 1.2rem;
+    background: linear-gradient(90deg, #800016, var(--neon-red), var(--fire-orange), var(--fire-gold), var(--neon-red));
+    background-size: 300% auto;
+    color: #fff; font-weight: 800; border: none; border-radius: 8px;
+    cursor: pointer; text-decoration: none;
+    letter-spacing: 0.8px;
+    font-size: 1rem;
+    box-shadow: 0 6px 25px rgba(255, 30, 66, 0.65);
+    transition: all 0.35s ease;
+}
+
+.btn:hover {
+    background-position: right center;
+    box-shadow: 0 0 35px rgba(255, 183, 0, 1), 0 0 65px rgba(255, 30, 66, 0.8), 0 0 90px rgba(255, 69, 0, 0.5);
+    transform: translateY(-3px) scale(1.02);
+}
+
+/* ================= กล่องข้อมูล & ตะกร้าสินค้า ================= */
+.info-box {
+    background: var(--bg-card);
+    backdrop-filter: blur(14px);
+    border-left: 5px solid var(--fire-gold);
+    border-radius: 14px; padding: 2rem; margin-bottom: 1.8rem;
+    border-top: 2px solid rgba(255, 30, 66, 0.3);
+    border-right: 2px solid rgba(255, 30, 66, 0.3);
+    border-bottom: 2px solid rgba(255, 30, 66, 0.3);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 69, 0, 0.2);
+}
+.info-box h2, .info-box h3 { color: var(--fire-gold); margin-bottom: 1rem; text-shadow: 0 0 12px rgba(255, 183, 0, 0.5); }
+.info-list { list-style: none; }
+.info-list li { padding: 0.85rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+
+.cart-item {
+    background: rgba(28, 10, 16, 0.94);
+    border: 2px solid rgba(255, 30, 66, 0.35);
+    border-radius: 12px; padding: 1.2rem;
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.2rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.cart-item:hover { border-color: var(--fire-gold); box-shadow: 0 0 20px rgba(255, 183, 0, 0.4); }
+
+.qty-btn { background: #351420; border: 1px solid var(--border-glow); color: #fff; width: 32px; height: 32px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.qty-btn:hover { background: var(--neon-red); box-shadow: 0 0 15px var(--neon-red); }
+.remove-btn { background: transparent; border: none; color: #a1a1aa; cursor: pointer; font-size: 1.2rem; transition: 0.2s; }
+.remove-btn:hover { color: var(--neon-red); transform: scale(1.2); }
+
+/* FAQ Accordion */
+.faq-container { max-width: 850px; margin: 0 auto; display: flex; flex-direction: column; gap: 1.2rem; }
+.faq-item { background: var(--bg-card); border: 2px solid rgba(255, 30, 66, 0.35); border-radius: 14px; overflow: hidden; transition: 0.3s; }
+.faq-item:hover { border-color: var(--fire-gold); box-shadow: 0 0 25px rgba(255, 69, 0, 0.35); }
+.faq-item summary { padding: 1.3rem 1.6rem; font-size: 1.15rem; font-weight: 700; color: #fff; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 1.6rem; color: var(--neon-red); transition: transform 0.3s ease; }
+.faq-item[open] summary::after { transform: rotate(45deg); color: var(--fire-gold); }
+.faq-item[open] summary { color: var(--fire-gold); border-bottom: 2px solid rgba(255, 30, 66, 0.3); }
+.faq-content { padding: 1.3rem 1.6rem; color: var(--text-muted); background: rgba(10, 3, 6, 0.96); font-size: 1.02rem; }
+
+footer {
+    background: #020101;
+    border-top: 2px solid var(--border-glow);
+    text-align: center;
+    padding: 1.8rem;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    margin-top: 3.5rem;
+    box-shadow: 0 -8px 40px rgba(255, 30, 66, 0.3);
+}

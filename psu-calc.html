@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>โปรแกรมคำนวณกำลังไฟ - TECH GEAR PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header></header>
+    <main class="container">
+        <div class="page-header">
+            <h1>โปรแกรมคำนวณกำลังไฟพาวเวอร์ซัพพลาย (PSU Calculator)</h1>
+            <p>ประเมินกำลังวัตต์ (Wattage) ที่เหมาะสมสำหรับชุดคอมพิวเตอร์ของคุณ เพื่อความเสถียรและการใช้งานที่ยาวนาน</p>
+        </div>
+        <div class="info-box" style="max-width: 700px; margin: 0 auto;">
+            <h3>คำนวณกำลังไฟเบื้องต้น</h3>
+            <p style="color:var(--text-muted); margin: 1rem 0;">เลือกสเปกหลักของคุณเพื่อประเมินวัตต์ที่ต้องการ:</p>
+            <div style="margin-bottom:1rem;">
+                <label style="color:var(--neon-red);">การใช้พลังงานซีพียู (CPU):</label>
+                <select style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid var(--border-glow); background:#0d080a; color:#fff; margin-top:0.3rem;">
+                    <option>Intel Core i5 / Ryzen 5 (ประมาณ 65W - 125W)</option>
+                    <option>Intel Core i7/i9 / Ryzen 7/9 (ประมาณ 125W - 250W+)</option>
+                </select>
+            </div>
+            <div style="margin-bottom:1.5rem;">
+                <label style="color:var(--neon-red);">การใช้พลังงานการ์ดจอ (GPU):</label>
+                <select style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid var(--border-glow); background:#0d080a; color:#fff; margin-top:0.3rem;">
+                    <option>NVIDIA RTX 4050 / 4060 (แนะนำ PSU 550W - 650W)</option>
+                    <option>NVIDIA RTX 4070 / 4070 Ti (แนะนำ PSU 750W - 850W)</option>
+                    <option>NVIDIA RTX 4080 / 4090 (แนะนำ PSU 850W - 1000W+)</option>
+                </select>
+            </div>
+            <button onclick="alert('คำแนะนำ: แนะนำให้ใช้ Power Supply ขนาด 750W 80F Gold เพื่อความเสถียรสูงสุดครับ')" class="btn">คำนวณกำลังไฟที่แนะนำ</button>
+        </div>
+    </main>
+    <footer><p>&copy; 2026 TECH GEAR PRO - ศูนย์รวมอุปกรณ์คอมพิวเตอร์และเกมมิ่งเกียร์ครบวงจร</p></footer>
+    <script src="cart.js"></script>
+</body>
+</html>

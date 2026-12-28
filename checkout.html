@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชำระเงิน - TECH GEAR PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header></header>
+    <main class="container">
+        <div class="page-header">
+            <h1>💳 ชำระเงิน (Checkout)</h1>
+            <p>ยืนยันข้อมูลจัดส่งและชำระเงิน รายการที่จ่ายแล้วจะถูกหักออกจากตะกร้าอัตโนมัติ</p>
+        </div>
+        <div class="info-box" id="checkoutBox" style="max-width: 700px; margin: 0 auto;">
+            <div id="orderSummary" style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-glow);"></div>
+            <form id="paymentForm">
+                <div style="margin-bottom: 1rem;"><label style="display:block; margin-bottom:0.4rem; color:var(--neon-red);">ชื่อ-นามสกุล ผู้รับ:</label><input type="text" required placeholder="ชื่อผู้รับ..." style="width:100%; padding:0.75rem; border-radius:8px; border:1px solid var(--border-glow); background:#0d080a; color:#fff;"></div>
+                <div style="margin-bottom: 1rem;"><label style="display:block; margin-bottom:0.4rem; color:var(--neon-red);">เบอร์โทรศัพท์:</label><input type="tel" required placeholder="08X-XXX-XXXX" style="width:100%; padding:0.75rem; border-radius:8px; border:1px solid var(--border-glow); background:#0d080a; color:#fff;"></div>
+                <div style="margin-bottom: 1.5rem;"><label style="display:block; margin-bottom:0.4rem; color:var(--neon-red);">ที่อยู่จัดส่ง:</label><textarea rows="3" required placeholder="ที่อยู่..." style="width:100%; padding:0.75rem; border-radius:8px; border:1px solid var(--border-glow); background:#0d080a; color:#fff;"></textarea></div>
+                <button type="submit" class="btn" style="font-size: 1.1rem;">✅ ยืนยันการชำระเงิน</button>
+            </form>
+        </div>
+    </main>
+    <footer><p>&copy; 2026 TECH GEAR PRO - ศูนย์รวมอุปกรณ์คอมพิวเตอร์และเกมมิ่งเกียร์ครบวงจร</p></footer>
+    <script src="cart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let cart = JSON.parse(localStorage.getItem("techGearCart")) || [];
+            const itemsToPay = cart.filter(i => i.selected !== false);
+            const summaryEl = document.getElementById("orderSummary");
+            const checkoutBox = document.getElementById("checkoutBox");
+            if (itemsToPay.length === 0) {
+                checkoutBox.innerHTML = `<div style="text-align: center; padding: 2rem;"><h3>ไม่มีรายการที่เลือกชำระเงิน</h3><a href="cart.html" class="btn" style="max-width: 250px; margin-top:1rem;">กลับไปที่ตะกร้า</a></div>`;
+                return;
+            }
+            let total = 0;
+            let listHTML = `<h3 style="margin-bottom: 0.8rem;">รายการที่กำลังชำระเงิน</h3><ul class="info-list">`;
+            itemsToPay.forEach(item => {
+                const sub = item.price * item.qty;
+                total += sub;
+                listHTML += `<li style="display: flex; justify-content: space-between;"><span>${item.name} (x${item.qty})</span><strong>${sub.toLocaleString()} บาท</strong></li>`;
+            });
+            listHTML += `</ul><div style="display: flex; justify-content: space-between; margin-top: 1rem; font-size: 1.2rem; font-weight: bold;"><span>ยอดชำระสุทธิ:</span><span style="color: var(--neon-red);">${total.toLocaleString()} บาท</span></div>`;
+            summaryEl.innerHTML = listHTML;
+            document.getElementById("paymentForm").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const remainingCart = cart.filter(i => i.selected === false);
+                localStorage.setItem("techGearCart", JSON.stringify(remainingCart));
+                if (window.updateCartBadge) window.updateCartBadge();
+                checkoutBox.innerHTML = `
+                    <div style="text-align: center; padding: 2.5rem 1rem;">
+                        <div style="font-size: 4rem; margin-bottom: 1rem;">✅</div>
+                        <h2 style="color: #fff; margin-bottom: 0.8rem;">ชำระเงินสำเร็จ!</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">ระบบหักลบรายการที่ชำระแล้วเรียบร้อย (คงเหลือในตะกร้า: ${remainingCart.reduce((s, i) => s + i.qty, 0)} ชิ้น)</p>
+                        <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                            <a href="cart.html" class="btn" style="max-width: 220px; background: #1f1218; border: 1px solid var(--neon-red); box-shadow: none;">ดูตะกร้าสินค้า</a>
+                            <a href="index.html" class="btn" style="max-width: 220px;">กลับหน้าแรก</a>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+    </script>
+</body>
+</html>

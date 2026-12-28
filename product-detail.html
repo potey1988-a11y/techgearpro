@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>รายละเอียดสินค้า - TECH GEAR PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header></header>
+    <main class="container">
+        <div class="page-header">
+            <h1>รายละเอียดสินค้า (Product Details)</h1>
+            <p>ตรวจสอบข้อมูลสเปกและราคาสินค้าก่อนดำเนินการสั่งซื้อ</p>
+        </div>
+        <div class="info-box" id="detailContainer" style="max-width: 850px; margin: 0 auto;"></div>
+    </main>
+    <footer><p>&copy; 2026 TECH GEAR PRO - ศูนย์รวมอุปกรณ์คอมพิวเตอร์และเกมมิ่งเกียร์ครบวงจร</p></footer>
+    <script src="cart.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const product = JSON.parse(localStorage.getItem("selectedProduct"));
+            const container = document.getElementById("detailContainer");
+            if (!product) {
+                container.innerHTML = `<div style="text-align: center; padding: 2rem;"><h3>ยังไม่ได้เลือกสินค้า</h3><a href="index.html" class="btn" style="max-width: 250px; margin-top:1rem;">กลับหน้าแรก</a></div>`;
+                return;
+            }
+            const imageHTML = product.imgSrc ? `<img src="${product.imgSrc}" alt="${product.name}">` : `${product.placeholderText || '[ รูปภาพสินค้า ]'}`;
+            container.innerHTML = `
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; align-items: center;">
+                    <div class="img-placeholder" style="height: 280px; margin-bottom: 0;">${imageHTML}</div>
+                    <div>
+                        <span style="background: rgba(255,30,66,0.2); color: #ff4d6d; padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.85rem; border: 1px solid #ff1e42;">สินค้าพร้อมส่ง • ประกันศูนย์ไทย</span>
+                        <h2 style="font-size: 1.7rem; color: #fff; margin: 1rem 0;">${product.name}</h2>
+                        <p style="color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.8;">${product.desc}</p>
+                        <div class="price" style="font-size: 1.8rem; margin-bottom: 1.5rem;">ราคา ${product.price.toLocaleString()} บาท</div>
+                        <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                            <button class="btn" id="buyNowBtn">💳 ชำระเงินทันที</button>
+                            <button class="btn" id="addToCartBtn" style="background: #1f1218; border: 1px solid var(--neon-red); box-shadow: none;">🛒 เพิ่มลงตะกร้าสินค้า</button>
+                            <button onclick="history.back()" style="background: transparent; border: none; color: var(--text-muted); cursor: pointer; margin-top: 0.5rem;">← ย้อนกลับ</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            function addProductToCart(selectedStatus) {
+                let cart = JSON.parse(localStorage.getItem("techGearCart")) || [];
+                const existingIndex = cart.findIndex(item => item.name === product.name);
+                if (existingIndex > -1) {
+                    cart[existingIndex].qty += 1;
+                    cart[existingIndex].selected = selectedStatus;
+                } else {
+                    cart.push({ name: product.name, price: product.price, qty: 1, selected: selectedStatus });
+                }
+                localStorage.setItem("techGearCart", JSON.stringify(cart));
+                if (window.updateCartBadge) window.updateCartBadge();
+            }
+            document.getElementById("addToCartBtn").addEventListener("click", () => {
+                addProductToCart(true);
+                window.location.href = "cart.html";
+            });
+            document.getElementById("buyNowBtn").addEventListener("click", () => {
+                let cart = JSON.parse(localStorage.getItem("techGearCart")) || [];
+                cart.forEach(item => item.selected = false);
+                localStorage.setItem("techGearCart", JSON.stringify(cart));
+                addProductToCart(true);
+                window.location.href = "checkout.html";
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ติดต่อเรา - TECH GEAR PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header></header>
+    <main class="container">
+        <div class="page-header">
+            <h1>ติดต่อเรา / แผนที่ร้าน (Contact Us)</h1>
+            <p>สอบถามข้อมูลสินค้า จัดสเปกคอมพิวเตอร์ หรือติดต่อฝ่ายบริการลูกค้าได้ทุกวัน</p>
+        </div>
+        <div class="grid-cards">
+            <div class="info-box">
+                <h2>ข้อมูลการติดต่อ</h2>
+                <ul class="info-list">
+                    <li><strong>ที่ตั้งร้าน:</strong> 99/9 อาคารไซเบอร์พลาซ่า ชั้น 2 ถนนไอที กรุงเทพมหานคร 10400</li>
+                    <li><strong>เวลาทำการ:</strong> เปิดบริการทุกวัน 10:00 - 20:00 น.</li>
+                    <li><strong>โทรศัพท์:</strong> 02-999-8888 / 089-123-4567</li>
+                    <li><strong>Line Official:</strong> @techgearpro</li>
+                </ul>
+            </div>
+            <div class="info-box">
+                <h2>ส่งข้อความถึงทีมงาน</h2>
+                <form onsubmit="event.preventDefault(); alert('ส่งข้อความเรียบร้อยแล้ว ทีมงานจะติดต่อกลับโดยเร็วที่สุดครับ!'); this.reset();">
+                    <div style="margin-bottom:0.8rem;"><input type="text" required placeholder="ชื่อของคุณ" style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid var(--border-glow); background:#0d080a; color:#fff;"></div>
+                    <div style="margin-bottom:0.8rem;"><input type="tel" required placeholder="เบอร์โทรศัพท์ติดต่อกลับ" style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid var(--border-glow); background:#0d080a; color:#fff;"></div>
+                    <div style="margin-bottom:0.8rem;"><textarea rows="3" required placeholder="รายละเอียดที่ต้องการสอบถาม..." style="width:100%; padding:0.7rem; border-radius:8px; border:1px solid var(--border-glow); background:#0d080a; color:#fff;"></textarea></div>
+                    <button type="submit" class="btn">ส่งข้อความ</button>
+                </form>
+            </div>
+        </div>
+    </main>
+    <footer><p>&copy; 2026 TECH GEAR PRO - ศูนย์รวมอุปกรณ์คอมพิวเตอร์และเกมมิ่งเกียร์ครบวงจร</p></footer>
+    <script src="cart.js"></script>
+</body>
+</html>

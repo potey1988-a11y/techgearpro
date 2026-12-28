@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ตรวจสอบสถานะคำสั่งซื้อ - TECH GEAR PRO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header></header>
+    <main class="container">
+        <div class="page-header">
+            <h1>ตรวจสอบสถานะคำสั่งซื้อ (Order Tracking)</h1>
+            <p>กรอกหมายเลขคำสั่งซื้อ (Order ID) หรือเลขพัสดุเพื่อติดตามสถานะการจัดส่งแบบเรียลไทม์</p>
+        </div>
+        <div class="info-box" style="max-width: 650px; margin: 0 auto;">
+            <form onsubmit="event.preventDefault(); document.getElementById('trackResult').style.display='block';">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--neon-red); font-weight:600;">หมายเลขคำสั่งซื้อ / เลขพัสดุ:</label>
+                <div style="display:flex; gap:0.8rem;">
+                    <input type="text" required placeholder="เช่น TGP-20260089" style="flex:1; padding:0.75rem; border-radius:8px; border:1px solid var(--border-glow); background:#0d080a; color:#fff;">
+                    <button type="submit" class="btn" style="width:auto; padding:0.75rem 1.5rem;">ค้นหา</button>
+                </div>
+            </form>
+            <div id="trackResult" style="display:none; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border-glow);">
+                <h3 style="color:#fff;">สถานะ: <span style="color:#22c55e;">กำลังจัดส่งพัสดุ (In Transit)</span></h3>
+                <ul class="info-list">
+                    <li><strong>10:30 น.</strong> - พัสดุออกจากศูนย์คัดแยกสินค้า กรุงเทพฯ</li>
+                    <li><strong>08:15 น.</strong> - ร้านค้าแพ็กสินค้าและส่งมอบให้ขนส่งเรียบร้อยแล้ว</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+    <footer><p>&copy; 2026 TECH GEAR PRO - ศูนย์รวมอุปกรณ์คอมพิวเตอร์และเกมมิ่งเกียร์ครบวงจร</p></footer>
+    <script src="cart.js"></script>
+</body>
+</html>
